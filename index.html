@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Quer sair comigo?</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #ffafbd, #ffc3a0);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+            padding: 20px;
+            position: relative;
+        }
+
+        /* Animação de corações flutuantes no fundo */
+        .coracao-bg {
+            position: absolute;
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 20px;
+            animation: flutuar 6s linear infinite;
+            bottom: -50px;
+            z-index: 0;
+            user-select: none;
+            pointer-events: none;
+        }
+
+        @keyframes flutuar {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-105vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .container {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px 20px;
+            border-radius: 24px;
+            box-shadow: 0 15px 35px rgba(235, 78, 122, 0.25);
+            width: 100%;
+            max-width: 360px;
+            z-index: 1;
+            backdrop-filter: blur(5px);
+            border: 2px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .gif-container img {
+            width: 160px;
+            height: auto;
+            margin-bottom: 15px;
+            border-radius: 15px;
+        }
+
+        h1, h2 {
+            color: #ff477e;
+            font-size: 22px;
+            margin-bottom: 25px;
+            line-height: 1.4;
+            text-shadow: 1px 1px 0px rgba(255, 255, 255, 0.5);
+        }
+
+        h2 {
+            font-size: 20px;
+            margin-bottom: 15px;
+        }
+
+        .btn-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            height: 50px;
+            position: relative;
+        }
+
+        button {
+            padding: 14px 28px;
+            font-size: 18px;
+            font-weight: bold;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            touch-action: manipulation;
+        }
+
+        #btn-sim, .btn-enviar {
+            background: linear-gradient(135deg, #ff477e, #ff6b8b);
+            color: white;
+            box-shadow: 0 4px 15px rgba(255, 71, 126, 0.4);
+        }
+
+        #btn-nao {
+            background-color: #e0e0e0;
+            color: #555;
+            position: absolute;
+            right: 15px;
+            transition: all 0.1s ease-out;
+            z-index: 10;
+        }
+
+        #formulario {
+            display: none;
+            text-align: left;
+        }
+
+        .campo {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            color: #444;
+            font-weight: 600;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        input[type="date"], input[type="time"], select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ffa3b1;
+            border-radius: 10px;
+            font-size: 16px;
+            color: #333;
+            outline: none;
+            background: #fff0f3;
+        }
+
+        input:focus, select:focus {
+            border-color: #ff477e;
+        }
+
+        .btn-enviar {
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        #sucesso {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Os corações do fundo serão gerados aqui pelo JS -->
+
+    <div class="container" id="box">
+        <!-- PASSO 1: O PEDIDO -->
+        <div id="passo1">
+            <div class="gif-container">
+                <!-- Ursinhos românticos fofos -->
+                <img src="https://media2.giphy.com/media/v1.Y2lkPTc5MGI3NjExYXpncDlhaHl5Mnd0aGlndDgyM2c3ejV4cDZ3dXFiZ3BsNXh1cHJyaSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/YDFlzEgv0Xns6G7KrC/giphy.gif" alt="Ursinhos fofos">
+            </div>
+            <h1 id="titulo">Você aceita ir a um encontro comigo? 🌹</h1>
+            <div class="btn-container">
+                <button id="btn-sim" onclick="aceitou()">Sim!</button>
+                <button id="btn-nao" ontouchstart="fugir(event)" onmouseover="fugir(event)" onclick="fugir(event)">Não</button>
+            </div>
+        </div>
+
+        <!-- PASSO 2: OS DETALHES -->
+        <div id="formulario">
+            <h2>Eba! Vamos combinar! 🥰</h2>
+            <p style="text-align: center; font-size: 14px; color: #666; margin-bottom: 20px;">Escolha os detalhes do nosso encontro:</p>
+            
+            <div class="campo">
+                <label for="comida">O que vamos fazer / comer? ✨</label>
+                <select id="comida">
+                    <option value="Pizza 🍕">Pizza 🍕</option>
+                    <option value="Hambúrguer 🍔">Hambúrguer 🍔</option>
+                    <option value="Almoço 🍽️">Almoço 🍽️</option>
+                    <option value="Jantar Romântico 🕯️">Jantar 🕯️</option>
+                    <option value="Café da Tarde ☕">Café da Tarde ☕</option>
+                    <option value="Sorvete 🍦">Pegar um Sorvete 🍦</option>
+                </select>
+            </div>
+
+            <div class="campo">
+                <label for="data">Que dia fica melhor?</label>
+                <input type="date" id="data" required>
+            </div>
+
+            <div class="campo">
+                <label for="hora">Qual horário?</label>
+                <input type="time" id="hora" required>
+            </div>
+
+            <button id="btn-submit" class="btn-enviar" onclick="enviarDiscord()">Confirmar Encontro! ✨</button>
+        </div>
+
+        <!-- PASSO 3: SUCESSO -->
+        <div id="sucesso">
+            <div class="gif-container">
+                <!-- Ursinhos comemorando com corações -->
+                <img src="https://media3.giphy.com/media/v1.Y2lkPTc5MGI3NjExNXgwbm9ndzYyYWRmajExcTUzNWhzb3R5aXIwcGp1MnoxM29hOHRteSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/wvYNSqBAMDVx8CEYkt/giphy.gif" alt="Ursinhos comemorando">
+            </div>
+            <h2>Tudo combinado! ❤️</h2>
+            <p style="color: #666; font-size: 16px; line-height: 1.5;">Tá anotado 📋. Mal posso esperar pelo nosso encontro! 🥰✨</p>
+        </div>
+    </div>
+
+    <script>
+        const DISCORD_WEBHOOK_URL = 'https://discord.com/api/webhooks/1515044458851336426/V5b0pG7kql7hK4gDns-HvI5yiMEEEV6OZE1sfnQQIQrGLplgaeACFcHgsSl-ZZgdqOCx'; 
+
+        const btnNao = document.getElementById('btn-nao');
+        const passo1 = document.getElementById('passo1');
+        const formulario = document.getElementById('formulario');
+        const sucesso = document.getElementById('sucesso');
+        const body = document.body;
+
+        // Criador automático de corações flutuantes no fundo
+        function criarCoracoes() {
+            const quantidade = 15;
+            for (let i = 0; i < quantidade; i++) {
+                const coracao = document.createElement('div');
+                coracao.classList.add('coracao-bg');
+                coracao.innerText = ['❤️', '💖', '💝', '💕'][Math.floor(Math.random() * 4)];
+                coracao.style.left = Math.random() * 100 + 'vw';
+                coracao.style.animationDelay = Math.random() * 5 + 's';
+                coracao.style.fontSize = Math.random() * 15 + 15 + 'px';
+                body.appendChild(coracao);
+            }
+        }
+        criarCoracoes();
+
+        function fugir(event) {
+            if (event) event.preventDefault();
+
+            const larguraJanela = window.innerWidth;
+            const alturaJanela = window.innerHeight;
+
+            const limiteX = larguraJanela - btnNao.offsetWidth - 30;
+            const limiteY = alturaJanela - btnNao.offsetHeight - 30;
+
+            const novoX = Math.max(20, Math.random() * limiteX);
+            const novoY = Math.max(20, Math.random() * limiteY);
+
+            btnNao.style.position = 'fixed';
+            btnNao.style.left = novoX + 'px';
+            btnNao.style.top = novoY + 'px';
+        }
+
+        function aceitou() {
+            body.style.overflow = 'auto'; 
+            passo1.style.display = 'none';
+            formulario.style.display = 'block';
+            
+            const hoje = new Date();
+            const y = hoje.getFullYear();
+            const m = String(hoje.getMonth() + 1).padStart(2, '0');
+            const d = String(hoje.getDate()).padStart(2, '0');
+            document.getElementById('data').min = `${y}-${m}-${d}`;
+        }
+
+        function enviarDiscord() {
+            const comida = document.getElementById('comida').value;
+            const dataRaw = document.getElementById('data').value;
+            const hora = document.getElementById('hora').value;
+            const btnSubmit = document.getElementById('btn-submit');
+
+            if (!dataRaw || !hora) {
+                alert("Por favor, preencha a data e o horário! 😊");
+                return;
+            }
+
+            btnSubmit.disabled = true;
+            btnSubmit.innerHTML = "Enviando...";
+
+            const dataFormatada = dataRaw.split('-').reverse().join('/');
+
+            const dadosDiscord = {
+                embeds: [{
+                    title: "💝 COISA MAIS LINDA: ELA ACEITOU! 💝",
+                    color: 16730030, 
+                    description: "Seu convite de encontro foi respondido com sucesso!",
+                    fields: [
+                        { name: "🍴 O que vão fazer:", value: `**${comida}**`, inline: true },
+                        { name: "📅 Data marcada:", value: `**${dataFormatada}**`, inline: true },
+                        { name: "⏰ Horário:", value: `**${hora}**`, inline: true }
+                    ],
+                    footer: { text: "Cupido Bot • Dia dos Namorados ✨" },
+                    timestamp: new Date()
+                }]
+            };
+
+            fetch(DISCORD_WEBHOOK_URL, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(dadosDiscord)
+            })
+            .then(() => {
+                formulario.style.display = 'none';
+                sucesso.style.display = 'block';
+            })
+            .catch(err => {
+                console.error(err);
+                alert("Houve um erro ao enviar. Tente novamente!");
+                btnSubmit.disabled = false;
+                btnSubmit.innerHTML = "Confirmar Encontro! ✨";
+            });
+        }
+    </script>
+
+</body>
+</html>
